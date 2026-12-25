@@ -54,7 +54,7 @@ export default function ArivuWorkspace() {
   const [listening, setListening] = useState(false);
 
   const [prompt, setPrompt] = useState("");
-  const [provider, setProvider] = useState<"gemini" | "openai">("gemini");
+  const [provider, setProvider] = useState<"groq" | "gemini" | "openai">("groq");
   const [userApiKey, setUserApiKey] = useState("");
 
   const [desktopOnline, setDesktopOnline] = useState(false);
@@ -349,9 +349,13 @@ export default function ArivuWorkspace() {
                 <select
                   className="select"
                   value={provider}
-                  onChange={(e) => setProvider(e.target.value === "openai" ? "openai" : "gemini")}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setProvider(v === "openai" ? "openai" : v === "gemini" ? "gemini" : "groq");
+                  }}
                 >
-                  <option value="gemini">Gemini Vision</option>
+                  <option value="groq">Groq (Free Tier · Llama 3.3 70B)</option>
+                  <option value="gemini">Google Gemini (Free Tier)</option>
                   <option value="openai">OpenAI GPT-4o</option>
                 </select>
                 <input
@@ -359,7 +363,7 @@ export default function ArivuWorkspace() {
                   type="password"
                   value={userApiKey}
                   onChange={(e) => setUserApiKey(e.target.value)}
-                  placeholder="Optional BYOK API key (or configure GEMINI_API_KEY in Vercel / exe2.exe)"
+                  placeholder="Optional free key (GROQ_API_KEY / GEMINI_API_KEY)"
                 />
               </div>
 

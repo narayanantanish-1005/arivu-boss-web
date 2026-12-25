@@ -14,7 +14,12 @@ function detectSubagent(prompt: string): "Guru" | "Mahadev" | "Arivu" {
   return "Arivu";
 }
 
-async function runCloudAISpecialist(prompt: string, subagent: string, apiKey: string, provider: "gemini" | "openai") {
+async function runCloudAISpecialist(
+  prompt: string,
+  subagent: string,
+  apiKey: string,
+  provider: "groq" | "gemini" | "openai"
+) {
   const sysPrompt = `You are Arivu (The Boss) delegating to ${subagent}.
 ${subagent === "Guru" ? "Guru handles Frontend, Backend, Database, Integration, UI/UX, Specification." : ""}
 ${subagent === "Mahadev" ? "Mahadev handles Dream One Idea, Property Tech, Brainstorming, Market Gaps, Company Strength/Weakness, Market Share Challenges, Finance/Economics." : ""}
@@ -25,12 +30,18 @@ Respond ONLY with JSON:
   "summary": "Concise actionable response"
 }`;
 
-  if (provider === "openai") {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  if (provider === "groq" || provider === "openai") {
+    const endpoint =
+      provider === "groq"
+        ? "https://api.groq.com/openai/v1/chat/completions"
+        : "https://api.openai.com/v1/chat/completions";
+    const model = provider === "groq" ? "llama-3.3-70b-versatile" : "gpt-4o-mini";
+
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model,
         messages: [
           { role: "system", content: sysPrompt },
           { role: "user", content: prompt },
@@ -38,7 +49,7 @@ Respond ONLY with JSON:
         response_format: { type: "json_object" },
       }),
     });
-    if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`${provider === "groq" ? "Groq" : "OpenAI"} HTTP ${res.status}`);
     const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
     return JSON.parse(data.choices?.[0]?.message?.content || "{}") as { plan?: string[]; thought?: string; summary?: string };
   }
