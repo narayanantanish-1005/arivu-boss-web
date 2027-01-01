@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arivu Boss — Hosted AI Developer Platform &amp; Voice-to-Desktop Workspace</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    nav a {
+      color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .hero { text-align: center; padding: 88px 0 64px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.85rem; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.15;
+      letter-spacing: -0.03em; margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 680px; margin: 0 auto 36px; color: var(--muted); font-size: 1.125rem;
+    }
+    .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #030712;
+    }
+    .btn-secondary {
+      border: 1px solid var(--border); color: var(--text); background: var(--surface);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px; padding: 32px 0 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 10px; color: #f8fafc; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .quickstart {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 32px; margin-bottom: 72px;
+    }
+    .quickstart h2 { font-size: 1.4rem; margin-bottom: 12px; }
+    .quickstart p { color: var(--muted); margin-bottom: 16px; font-size: 0.95rem; }
+    pre {
+      background: #030712; border: 1px solid var(--border); border-radius: 8px;
+      padding: 16px; overflow-x: auto; font-size: 0.88rem; color: #7dd3fc;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Arivu<span>Boss</span></div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/narayanantanish-1005/arivu-boss-web" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">Early-Stage Hosted AI Developer Platform</div>
+      <h1>Voice-to-Desktop Multi-Agent Orchestration</h1>
+      <p class="subtitle">
+        An open-source AI developer tool and hosted cloud control plane that connects natural voice commands, cloud persistence, and hardened local desktop execution.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/narayanantanish-1005/arivu-boss-web" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn btn-secondary" href="#quickstart">Deploy Cloud Relay</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Hosted Cloud Control Plane</h3>
+        <p>Built on Next.js and Postgres (Vercel/Neon) or SQLite for persistent multi-agent task queues and approval workflows.</p>
+      </div>
+      <div class="card">
+        <h3>Voice &amp; QR Audio Pairing</h3>
+        <p>Auto-detects desktop microphones and seamlessly pairs mobile microphones over encrypted HTTPS QR codes.</p>
+      </div>
+      <div class="card">
+        <h3>Hardened Windows Relay</h3>
+        <p>Execute local developer tasks safely through a token-authenticated desktop relay with human-in-the-loop approvals.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-Model AI Ready</h3>
+        <p>Configure Gemini or OpenAI API keys in your hosted environment to power autonomous reasoning and execution.</p>
+      </div>
+    </section>
+
+    <section id="quickstart" class="quickstart">
+      <h2>Quickstart: Hosted Cloud + Local Relay</h2>
+      <p>Deploy the web control plane to Vercel with a Postgres database, then connect your local workstation using the pairing command:</p>
+      <pre><code>exe2.exe --relay https://&lt;your-app&gt;.vercel.app --pair-code &lt;CODE&gt; --token &lt;TOKEN&gt;</code></pre>
+    </section>
+
+    <footer>
+      <span>Arivu Boss &mdash; Open-Source AI Developer Platform</span>
+      <a href="https://github.com/narayanantanish-1005/arivu-boss-web" target="_blank" rel="noopener">github.com/narayanantanish-1005/arivu-boss-web</a>
+    </footer>
+  </div>
+</body>
+</html>
